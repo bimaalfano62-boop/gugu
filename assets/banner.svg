@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2246"/>
+      <stop offset="30%" stop-color="#5c2d5e"/>
+      <stop offset="62%" stop-color="#d94f8c"/>
+      <stop offset="88%" stop-color="#ffb37b"/>
+      <stop offset="100%" stop-color="#ffd9a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="220" fill="url(#sky)"/>
+  <circle cx="770" cy="55" r="55" fill="#ffd9a8" opacity="0.9"/>
+  <circle cx="770" cy="55" r="80" fill="#ff9ebb" opacity="0.25"/>
+
+  <g opacity="0.9">
+    <path d="M100 20 C106 14 114 14 118 22 C122 30 116 38 108 44 C100 38 94 30 100 20 Z" fill="#ff9ebb"/>
+    <path d="M220 60 C226 54 234 54 238 62 C242 70 236 78 228 84 C220 78 214 70 220 60 Z" fill="#ffd1e3"/>
+    <path d="M400 30 C406 24 414 24 418 32 C422 40 416 48 408 54 C400 48 394 40 400 30 Z" fill="#ff6f9c"/>
+    <path d="M550 90 C556 84 564 84 568 92 C572 100 566 108 558 114 C550 108 544 100 550 90 Z" fill="#ffd1e3"/>
+    <path d="M650 140 C656 134 664 134 668 142 C672 150 666 158 658 164 C650 158 644 150 650 140 Z" fill="#ff9ebb"/>
+    <path d="M50 130 C56 124 64 124 68 132 C72 140 66 148 58 154 C50 148 44 140 50 130 Z" fill="#ffe3ec"/>
+    <path d="M320 150 C326 144 334 144 338 152 C342 160 336 168 328 174 C320 168 314 160 320 150 Z" fill="#ff6f9c"/>
+  </g>
+
+  <text x="450" y="180" font-family="Georgia, serif" font-size="42" fill="#fff3f7" text-anchor="middle" font-style="italic">Sakura Vencord Theme</text>
+</svg>

@@ -1,0 +1,487 @@
+/**
+ * @name SakuraSunset
+ * @description Kelopak sakura berguguran (dengan efek angin, bukan cuma loop lurus) di atas langit senja pink-ungu. Lengkap dengan animasi kirim pesan, burst kelopak, kursor custom, dan tema penuh untuk seluruh UI Discord.
+ * @version 2.0.0
+ * @author Claude
+ * @source https://github.com/YOURUSERNAME/sakura-vencord-theme
+ * @invite
+ * @website
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,500&display=swap');
+
+/* =========================================================================
+   SAKURA SUNSET — VENCORD THEME (flavor: sunset)
+   Flavor lain ada di file terpisah dalam folder yang sama:
+     - SakuraNight.theme.css  (langit malam, kelopak bercahaya, bulan)
+     - SakuraDay.theme.css    (langit siang pastel, lebih cerah & ringan)
+
+   Cara pasang & kustomisasi lengkap ada di /docs/INSTALL.md dan
+   /docs/CUSTOMIZATION.md pada repo ini.
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. PALET WARNA
+   ------------------------------------------------------------------------- */
+:root {
+  --sakura-pink-1: #ffd1e3;
+  --sakura-pink-2: #ff9ebb;
+  --sakura-pink-3: #ff6f9c;
+  --sakura-magenta: #d94f8c;
+  --sakura-purple-deep: #3a2246;
+  --sakura-purple-mid: #5c2d5e;
+  --sakura-orange: #ffb37b;
+  --sakura-peach: #ffd9a8;
+  --sakura-cream: #fff3f7;
+  --sakura-text-soft: #fbeaf1;
+  --sakura-text-muted: #e3b8cb;
+  --sakura-accent: #ff5c8a;
+
+  --sakura-font-body: 'Poppins', 'gg sans', 'Helvetica Neue', sans-serif;
+  --sakura-font-display: 'Quicksand', 'gg sans', 'Helvetica Neue', sans-serif;
+
+  /* Kontrol kepadatan & kecepatan kelopak — ubah di sini tanpa cari-cari ke bawah */
+  --petal-speed-1: 11s;
+  --petal-speed-2: 17s;
+  --petal-speed-3: 23s;
+  --petal-opacity: 0.85;
+}
+
+/* -------------------------------------------------------------------------
+   2. OVERRIDE VARIABEL DISCORD (stabil lintas update, prioritas utama)
+   ------------------------------------------------------------------------- */
+.theme-dark, .visual-refresh {
+  --background-primary: var(--sakura-purple-deep);
+  --background-secondary: #452a4e;
+  --background-secondary-alt: #4c2d55;
+  --background-tertiary: #33203c;
+  --background-accent: var(--sakura-pink-2);
+  --background-floating: #452a4e;
+  --background-mobile-primary: var(--sakura-purple-deep);
+  --background-mobile-secondary: #452a4e;
+
+  --bg-base-primary: var(--sakura-purple-deep);
+  --bg-base-secondary: #452a4e;
+  --bg-base-tertiary: #33203c;
+  --bg-mod-faint: rgba(255, 158, 187, 0.06);
+  --bg-mod-subtle: rgba(255, 158, 187, 0.12);
+  --bg-mod-strong: rgba(255, 158, 187, 0.24);
+  --bg-surface-raised: #4c2d55;
+  --bg-surface-overlay: #4c2d55;
+  --bg-overlay-3: rgba(58, 34, 70, 0.9);
+
+  --text-normal: var(--sakura-text-soft);
+  --text-muted: var(--sakura-text-muted);
+  --text-default: var(--sakura-text-soft);
+  --text-primary: var(--sakura-text-soft);
+  --text-secondary: var(--sakura-text-muted);
+  --header-primary: #fff;
+  --header-secondary: var(--sakura-pink-1);
+  --interactive-normal: var(--sakura-text-muted);
+  --interactive-hover: #fff;
+  --interactive-active: var(--sakura-pink-1);
+  --interactive-muted: #7a5a72;
+
+  --brand-experiment: var(--sakura-accent);
+  --brand-500: var(--sakura-accent);
+  --brand-560: var(--sakura-magenta);
+  --brand-260: var(--sakura-pink-2);
+
+  --channels-default: var(--sakura-text-muted);
+  --channeltextarea-background: rgba(58, 34, 70, 0.65);
+  --guild-header-text-shadow: none;
+
+  --scrollbar-thin-thumb: var(--sakura-pink-2);
+  --scrollbar-auto-thumb: var(--sakura-pink-2);
+  --scrollbar-auto-track: rgba(58, 34, 70, 0.4);
+
+  --font-primary: var(--sakura-font-body);
+  --font-display: var(--sakura-font-display);
+  --font-headline: var(--sakura-font-display);
+}
+
+/* -------------------------------------------------------------------------
+   3. FONT
+   ------------------------------------------------------------------------- */
+body,
+[class*="title_"],
+[class*="name_"],
+[class*="username_"],
+[class*="channelName_"],
+[class*="topic_"],
+[class*="content_"] {
+  font-family: var(--sakura-font-body) !important;
+}
+
+h1, h2, h3,
+[class*="titleWrapper_"],
+[class*="headerContent_"],
+[class*="guildName_"] {
+  font-family: var(--sakura-font-display) !important;
+  font-weight: 600 !important;
+}
+
+code, pre, kbd,
+[class*="markup_"] pre,
+[class*="inline_"] code {
+  font-family: 'Consolas', 'Courier New', monospace !important;
+}
+
+/* -------------------------------------------------------------------------
+   4. LANGIT SENJA
+   ------------------------------------------------------------------------- */
+#app-mount {
+  background: linear-gradient(
+    180deg,
+    var(--sakura-purple-deep) 0%,
+    var(--sakura-purple-mid) 30%,
+    var(--sakura-magenta) 62%,
+    var(--sakura-orange) 88%,
+    var(--sakura-peach) 100%
+  ) !important;
+  background-attachment: fixed !important;
+  position: relative;
+}
+
+/* Matahari senja lembut mengambang di kanan atas, sebagai lapisan statis */
+#app-mount::before {
+  content: "";
+  position: fixed;
+  top: 6vh;
+  right: 8vw;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 217, 168, 0.9) 0%, rgba(255, 158, 187, 0.35) 55%, transparent 75%);
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[class*="chatContent_"],
+[class*="content_"][class*="chat"],
+[class*="sidebar_"],
+[class*="guilds_"],
+[class*="container_"][class*="members"] {
+  background-color: rgba(58, 34, 70, 0.55) !important;
+  backdrop-filter: blur(6px);
+}
+
+/* -------------------------------------------------------------------------
+   5. KELOPAK SAKURA BERGUGURAN — 3 lapisan dengan gerak zig-zag (bukan
+      cuma turun lurus), tiap lapisan punya kecepatan, ukuran, dan arah
+      angin yang beda supaya kesannya alami & tidak terasa "muter-muter"
+   ------------------------------------------------------------------------- */
+body::before,
+body::after,
+#app-mount::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999999;
+  background-repeat: repeat;
+  opacity: var(--petal-opacity);
+}
+
+/* Lapisan 1 — kelopak besar, di depan, jatuh paling cepat */
+body::before {
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'>\
+<path d='M20 6 C26 0 34 0 38 8 C42 16 36 24 28 30 C20 24 14 16 20 6 Z' fill='%23ff9ebb' opacity='0.92'/>\
+<path d='M100 62 C106 56 114 56 118 64 C122 72 116 80 108 86 C100 80 94 72 100 62 Z' fill='%23ffd1e3' opacity='0.86'/>\
+<path d='M48 110 C54 104 62 104 66 112 C70 120 64 128 56 134 C48 128 42 120 48 110 Z' fill='%23ff6f9c' opacity='0.8'/>\
+</svg>");
+  background-size: 150px 150px;
+  animation: sakura-fall-1 var(--petal-speed-1) linear infinite;
+}
+
+/* Lapisan 2 — sedang, di tengah, arah angin berlawanan dgn lapisan 1 */
+body::after {
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='210' height='210'>\
+<path d='M30 10 C34 5 40 5 43 11 C46 17 41 23 35 27 C29 23 24 17 30 10 Z' fill='%23ffd9a8' opacity='0.6'/>\
+<path d='M150 95 C154 90 160 90 163 96 C166 102 161 108 155 112 C149 108 144 102 150 95 Z' fill='%23ff9ebb' opacity='0.55'/>\
+<path d='M75 168 C79 163 85 163 88 169 C91 175 86 181 80 185 C74 181 69 175 75 168 Z' fill='%23ffe3ec' opacity='0.5'/>\
+</svg>");
+  background-size: 210px 210px;
+  animation: sakura-fall-2 var(--petal-speed-2) linear infinite;
+}
+
+/* Lapisan 3 — kelopak kecil jauh di belakang, paling lambat & paling redup,
+   dipasang di #app-mount supaya tetap di bawah 2 lapisan lain */
+#app-mount::after {
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'>\
+<path d='M40 20 C43 16 47 16 49 20 C51 24 48 28 44 31 C40 28 37 24 40 20 Z' fill='%23ffffff' opacity='0.35'/>\
+<path d='M190 130 C193 126 197 126 199 130 C201 134 198 138 194 141 C190 138 187 134 190 130 Z' fill='%23ffd1e3' opacity='0.32'/>\
+<path d='M100 220 C103 216 107 216 109 220 C111 224 108 228 104 231 C100 228 97 224 100 220 Z' fill='%23ffe3ec' opacity='0.3'/>\
+</svg>");
+  background-size: 260px 260px;
+  animation: sakura-fall-3 var(--petal-speed-3) linear infinite;
+  z-index: 1;
+}
+
+/* Gerak zig-zag: posisi X berayun kiri-kanan sambil terus turun ke bawah,
+   simulasi tertiup angin, bukan sekadar garis lurus */
+@keyframes sakura-fall-1 {
+  0%   { background-position: 0px -150px; }
+  20%  { background-position: 40px 250px; }
+  40%  { background-position: -20px 650px; }
+  60%  { background-position: 55px 1050px; }
+  80%  { background-position: -30px 1450px; }
+  100% { background-position: 25px 1850px; }
+}
+
+@keyframes sakura-fall-2 {
+  0%   { background-position: 0px -210px; }
+  25%  { background-position: -60px 300px; }
+  50%  { background-position: 70px 900px; }
+  75%  { background-position: -50px 1500px; }
+  100% { background-position: 60px 2100px; }
+}
+
+@keyframes sakura-fall-3 {
+  0%   { background-position: 0px -260px; }
+  30%  { background-position: 35px 500px; }
+  60%  { background-position: -45px 1200px; }
+  100% { background-position: 20px 2000px; }
+}
+
+/* Matikan animasi kalau pengguna minta reduced motion (aksesibilitas) */
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, #app-mount::after {
+    animation: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   6. KURSOR KUSTOM — panah biasa & pointer tombol jadi bentuk kelopak
+   ------------------------------------------------------------------------- */
+body {
+  cursor: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'>\
+<path d='M12 3 C15 0 19 0 21 5 C23 10 18 15 12 19 C6 15 1 10 3 5 C5 0 9 0 12 3 Z' fill='%23ff9ebb' stroke='%23ffffff' stroke-width='1'/>\
+</svg>") 12 4, auto !important;
+}
+
+a, button, [role="button"], [class*="clickable_"] {
+  cursor: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'>\
+<path d='M12 3 C15 0 19 0 21 5 C23 10 18 15 12 19 C6 15 1 10 3 5 C5 0 9 0 12 3 Z' fill='%23ff5c8a' stroke='%23ffffff' stroke-width='1'/>\
+</svg>") 12 4, pointer !important;
+}
+
+/* -------------------------------------------------------------------------
+   7. INTERAKSI — pesan masuk, hover, kirim + burst kelopak, reaction, dll
+   ------------------------------------------------------------------------- */
+@keyframes sakura-message-in {
+  0%   { opacity: 0; transform: translateY(10px) scale(0.98); }
+  60%  { opacity: 1; transform: translateY(-1px) scale(1.002); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+[class*="message_"][class*="cozy_"],
+[class*="message_"][class*="groupStart_"],
+li[class*="messageListItem_"] {
+  animation: sakura-message-in 0.35s ease-out;
+}
+
+[class*="message_"]:hover {
+  background: linear-gradient(90deg, rgba(255, 158, 187, 0.10), rgba(255, 158, 187, 0.02)) !important;
+  border-radius: 6px;
+  transition: background 0.25s ease;
+}
+
+[class*="avatar_"] img {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 50%;
+}
+[class*="avatar_"]:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 0 10px 2px rgba(255, 158, 187, 0.55);
+}
+
+@keyframes sakura-input-breathe {
+  0%, 100% { box-shadow: 0 0 0px 0px rgba(255, 158, 187, 0.0); }
+  50%      { box-shadow: 0 0 14px 1px rgba(255, 158, 187, 0.35); }
+}
+form [class*="channelTextArea_"] {
+  border: 1px solid rgba(255, 158, 187, 0.35) !important;
+  border-radius: 14px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  animation: sakura-input-breathe 4s ease-in-out infinite;
+  position: relative;
+}
+form [class*="channelTextArea_"]:focus-within {
+  border-color: var(--sakura-pink-2) !important;
+  box-shadow: 0 0 16px 2px rgba(255, 158, 187, 0.5) !important;
+  animation: none;
+}
+
+/* Tombol kirim: hover membesar+miring, ledakan kelopak kecil saat diklik */
+@keyframes sakura-send-pop {
+  0%   { transform: scale(1) rotate(0deg); }
+  40%  { transform: scale(1.25) rotate(-12deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes sakura-burst {
+  0%   { opacity: 0; transform: scale(0.3); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+button[aria-label="Send Message"],
+button[aria-label="Kirim Pesan"],
+[class*="sendButton_"] {
+  transition: transform 0.15s ease, filter 0.15s ease;
+  position: relative;
+}
+button[aria-label="Send Message"]:hover,
+button[aria-label="Kirim Pesan"]:hover,
+[class*="sendButton_"]:hover {
+  transform: scale(1.15) rotate(-8deg);
+  filter: drop-shadow(0 0 6px rgba(255, 158, 187, 0.8));
+}
+button[aria-label="Send Message"]:active,
+button[aria-label="Kirim Pesan"]:active,
+[class*="sendButton_"]:active {
+  animation: sakura-send-pop 0.3s ease;
+}
+button[aria-label="Send Message"]:active::after,
+button[aria-label="Kirim Pesan"]:active::after,
+[class*="sendButton_"]:active::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #ff9ebb 30%, transparent 32%),
+    radial-gradient(circle, #ffd1e3 30%, transparent 32%),
+    radial-gradient(circle, #ff6f9c 30%, transparent 32%),
+    radial-gradient(circle, #ffe3ec 30%, transparent 32%);
+  background-size: 8px 8px;
+  background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: sakura-burst 0.5s ease-out;
+}
+
+[class*="buttons_"] button:hover svg,
+[class*="channelTextArea_"] button:hover svg {
+  filter: drop-shadow(0 0 4px rgba(255, 158, 187, 0.6));
+  transition: filter 0.2s ease;
+}
+
+@keyframes sakura-reaction-bounce {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+[class*="reaction_"] {
+  transition: background 0.2s ease, transform 0.15s ease;
+  border-radius: 8px !important;
+}
+[class*="reaction_"]:hover {
+  background: rgba(255, 158, 187, 0.25) !important;
+  transform: translateY(-2px);
+}
+[class*="reactionCount_"] {
+  animation: sakura-reaction-bounce 0.25s ease;
+}
+
+@keyframes sakura-typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30%           { opacity: 1;   transform: translateY(-3px); }
+}
+[class*="typing_"] span,
+[class*="dots_"] span {
+  background-color: var(--sakura-pink-2) !important;
+}
+[class*="typing_"] {
+  animation: sakura-typing-dot 1.2s ease-in-out infinite;
+}
+
+@keyframes sakura-badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 92, 138, 0.6); }
+  50%      { box-shadow: 0 0 0 5px rgba(255, 92, 138, 0); }
+}
+[class*="numberBadge_"],
+[class*="pill_"][class*="numberBadge_"] {
+  background-color: var(--sakura-accent) !important;
+  border-radius: 50% !important;
+  animation: sakura-badge-pulse 1.8s ease-out infinite;
+}
+
+button[class*="button_"]:not([class*="buttonColor_brand"]):hover {
+  transform: translateY(-1px);
+  transition: transform 0.15s ease;
+}
+
+/* -------------------------------------------------------------------------
+   8. FITUR TAMBAHAN — toast, modal, context menu, voice ring, emoji picker
+   ------------------------------------------------------------------------- */
+
+/* Toast notifikasi (pop-up di pojok) masuk dengan animasi + border pink */
+@keyframes sakura-toast-in {
+  0%   { opacity: 0; transform: translateX(30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+[class*="container_"][class*="toast"],
+[class*="toast_"] {
+  border: 1px solid rgba(255, 158, 187, 0.4) !important;
+  animation: sakura-toast-in 0.3s ease-out;
+}
+
+/* Modal / popup umum */
+[class*="modal_"][class*="root_"],
+[class*="standardSidebarView_"] {
+  border: 1px solid rgba(255, 158, 187, 0.2) !important;
+}
+
+/* Context menu (klik kanan) */
+[class*="menu_"][role="menu"] {
+  background-color: rgba(58, 34, 70, 0.95) !important;
+  border: 1px solid rgba(255, 158, 187, 0.25) !important;
+}
+[class*="item_"][role="menuitem"]:hover {
+  background-color: rgba(255, 158, 187, 0.18) !important;
+}
+
+/* Ring animasi lembut untuk avatar yang sedang bicara di voice channel */
+@keyframes sakura-speaking-ring {
+  0%, 100% { box-shadow: 0 0 0 2px var(--sakura-pink-2); }
+  50%      { box-shadow: 0 0 0 4px var(--sakura-pink-1); }
+}
+[class*="speaking_"] {
+  animation: sakura-speaking-ring 1.4s ease-in-out infinite;
+  border-radius: 50%;
+}
+
+/* Emoji / GIF picker */
+[class*="emojiPicker_"],
+[class*="gifPicker_"] {
+  background-color: rgba(58, 34, 70, 0.97) !important;
+  border: 1px solid rgba(255, 158, 187, 0.25) !important;
+}
+[class*="categoryItem_"]:hover {
+  background-color: rgba(255, 158, 187, 0.2) !important;
+}
+
+/* Server boost / nitro badge jadi gradasi pink */
+[class*="premiumIconWrapper_"],
+[class*="boostBadge_"] {
+  filter: hue-rotate(280deg) saturate(1.4);
+}
+
+/* -------------------------------------------------------------------------
+   9. SCROLLBAR & SELEKSI TEKS
+   ------------------------------------------------------------------------- */
+::-webkit-scrollbar-thumb {
+  background-color: var(--sakura-pink-2) !important;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: rgba(58, 34, 70, 0.4) !important;
+}
+::selection {
+  background: var(--sakura-pink-2);
+  color: var(--sakura-purple-deep);
+}
